@@ -8,3 +8,11 @@
 | escena-07-gaslighting.png | ff13b1a7-cab0-49f4-971d-6a7bbd5216af |
 
 Modelo de imagen: seedream_5_5 (1 crédito c/u). Formato 9:16.
+
+## Canva (cuenta conectada al 21-dic-2026)
+
+| Archivo | Canva mediaId |
+|---|---|
+| bruno-banana.png | MAHeUnKRtPk |
+| manuela-manzana.png | MAHeUpnk5kA |
+| fernanda-fresa.png | MAHeUn_IsYs |

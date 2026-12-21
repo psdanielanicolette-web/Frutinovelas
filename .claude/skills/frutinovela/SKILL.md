@@ -45,6 +45,22 @@ pero suele tratar un tema serio (relaciones tóxicas, narcisismo, infidelidad, a
     requiere plan que lo permita y el aviso de límite de IA textual antes de la primera llamada).
   - Máximo 40 palabras habladas por clip y la última línea debe terminar 3 s antes del final.
 
+## Ruta 100% gratis (probada y recomendada sin plan de video)
+
+1. Imágenes de escenas: Higgsfield plan gratis (`seedream_5_5`, ≈1 crédito c/u, con los personajes como
+   `image_references`) u otro generador gratis. Guardarlas en `assets/<slug>/escena-XX-nombre.png`.
+2. Escribir `herramientas/<slug>.json` siguiendo `herramientas/el-banano-del-espejo.json`
+   (imagen, zoom, foco, líneas por personaje y efectos: `acto`, `sacudir`, `rojo`, `frio`, `oscuro`,
+   `tantan`, `notificaciones`, `palabras`, `final`).
+3. Voces con Piper (gratis, sin conexión): `python3 herramientas/generar_voces.py <json> voices audio`
+   (Bruno/hombres: `es_MX-ald-medium`; mujeres y narradora: `es_MX-claude-high`). Edge TTS está bloqueado
+   por el proxy en la nube.
+4. Montaje: `python3 herramientas/montar_frutinovela.py <json> assets/<slug> audio videos/<slug>.mp4`
+   (música original sintetizada, subtítulos, títulos de acto, zooms; tarda ~1,5× la duración).
+5. Revisar fotogramas con ffmpeg antes de entregar, y entregar también
+   `guiones/<slug>-kit-animacion.md` con prompts para animar escenas en Google Flow, Dreamina o PixVerse
+   (créditos diarios gratis) y reemplazarlas en CapCut.
+
 ## Reglas
 
 - Nunca inventes créditos gratis ni intentes saltarte los límites de un plan: si no alcanza, dilo y ofrece alternativas.

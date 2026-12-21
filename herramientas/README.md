@@ -1,0 +1,39 @@
+# Herramientas gratis para montar frutinovelas
+
+Este flujo hace el video completo sin pagar suscripciones de video con IA:
+
+1. **Imágenes**: una por escena (Higgsfield plan gratis ≈1 crédito c/u, o cualquier generador de imágenes gratis).
+   Guárdalas en `assets/<slug>/` con los nombres que indica el JSON de escenas.
+2. **Voces**: [Piper](https://github.com/rhasspy/piper) (gratis, sin conexión, código abierto).
+3. **Música y efectos**: sintetizados por el propio script (música original, sin derechos de autor).
+4. **Montaje**: `montar_frutinovela.py` (Python + Pillow + NumPy + ffmpeg).
+
+## Instalar
+
+```bash
+pip install piper-tts pillow numpy
+sudo apt install ffmpeg
+mkdir -p voices && cd voices
+for v in es/es_MX/ald/medium/es_MX-ald-medium es/es_MX/claude/high/es_MX-claude-high; do
+  n=$(basename $v)
+  curl -LO "https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx"
+  curl -LO "https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx.json"
+done
+```
+
+## Generar las voces
+
+Cada línea del JSON se guarda como `<id_escena>_<n>_<personaje>.wav`:
+
+```bash
+python3 generar_voces.py el-banano-del-espejo.json voices audio
+```
+
+## Montar el video
+
+```bash
+python3 montar_frutinovela.py el-banano-del-espejo.json ../assets/el-banano-del-espejo audio salida.mp4
+```
+
+El JSON define por escena: imagen, zoom inicial/final, punto de foco, diálogos, títulos de acto y efectos
+(`sacudir`, `rojo`, `frio`, `oscuro`, `tantan`, `notificaciones`, `palabras`, `final`).

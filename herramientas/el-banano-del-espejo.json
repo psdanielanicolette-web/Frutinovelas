@@ -3,16 +3,22 @@
   "subtitulo": "Una frutinovela",
   "voces": {
     "bruno": {
-      "modelo": "es_MX-ald-medium",
-      "length_scale": 1.0
+      "motor": "edge",
+      "voz": "es-MX-JorgeNeural",
+      "rate": "-4%",
+      "pitch": "-6Hz"
     },
     "manuela": {
-      "modelo": "es_MX-claude-high",
-      "length_scale": 1.05
+      "motor": "edge",
+      "voz": "es-MX-DaliaNeural",
+      "rate": "-2%",
+      "pitch": "+0Hz"
     },
     "narradora": {
-      "modelo": "es_MX-claude-high",
-      "length_scale": 1.18,
+      "motor": "edge",
+      "voz": "es-CO-SalomeNeural",
+      "rate": "-12%",
+      "pitch": "-2Hz",
       "eco": true
     }
   },

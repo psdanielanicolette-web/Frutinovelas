@@ -4,14 +4,15 @@ Este flujo hace el video completo sin pagar suscripciones de video con IA:
 
 1. **Imágenes**: una por escena (Higgsfield plan gratis ≈1 crédito c/u, o cualquier generador de imágenes gratis).
    Guárdalas en `assets/<slug>/` con los nombres que indica el JSON de escenas.
-2. **Voces**: [Piper](https://github.com/rhasspy/piper) (gratis, sin conexión, código abierto).
+2. **Voces**: voces neuronales de Microsoft Edge con `edge-tts` (gratis y fluidas; Bruno = es-MX-JorgeNeural,
+   Manuela = es-MX-DaliaNeural, narradora = es-CO-SalomeNeural). Alternativa sin conexión: Piper (más robótica).
 3. **Música y efectos**: sintetizados por el propio script (música original, sin derechos de autor).
 4. **Montaje**: `montar_frutinovela.py` (Python + Pillow + NumPy + ffmpeg).
 
 ## Instalar
 
 ```bash
-pip install piper-tts pillow numpy
+pip install edge-tts piper-tts pillow numpy
 sudo apt install ffmpeg
 mkdir -p voices && cd voices
 for v in es/es_MX/ald/medium/es_MX-ald-medium es/es_MX/claude/high/es_MX-claude-high; do

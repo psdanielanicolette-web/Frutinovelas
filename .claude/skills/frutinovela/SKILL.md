@@ -52,9 +52,11 @@ pero suele tratar un tema serio (relaciones tóxicas, narcisismo, infidelidad, a
 2. Escribir `herramientas/<slug>.json` siguiendo `herramientas/el-banano-del-espejo.json`
    (imagen, zoom, foco, líneas por personaje y efectos: `acto`, `sacudir`, `rojo`, `frio`, `oscuro`,
    `tantan`, `notificaciones`, `palabras`, `final`).
-3. Voces con Piper (gratis, sin conexión): `python3 herramientas/generar_voces.py <json> voices audio`
-   (Bruno/hombres: `es_MX-ald-medium`; mujeres y narradora: `es_MX-claude-high`). Edge TTS está bloqueado
-   por el proxy en la nube.
+3. Voces con `edge-tts` (gratis y fluidas): `python3 herramientas/generar_voces.py <json> voices audio`.
+   Voces: hombres `es-MX-JorgeNeural` (rate -4%, pitch -6Hz), mujeres `es-MX-DaliaNeural`, narradora
+   `es-CO-SalomeNeural` (rate -12%). En la nube, añade el CA del proxy (/root/.ccr/ca-bundle.crt) al
+   `cacert.pem` de certifi o edge-tts falla por SSL. Recorta silencios con `silenceremove` de ffmpeg.
+   Piper queda como respaldo sin conexión (suena robótico).
 4. Montaje: `python3 herramientas/montar_frutinovela.py <json> assets/<slug> audio videos/<slug>.mp4`
    (música original sintetizada, subtítulos, títulos de acto, zooms; tarda ~1,5× la duración).
 5. Revisar fotogramas con ffmpeg antes de entregar, y entregar también

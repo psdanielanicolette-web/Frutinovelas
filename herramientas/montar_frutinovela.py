@@ -32,6 +32,7 @@ COLORES = {"bruno": (255, 214, 10), "manuela": (255, 92, 92), "narradora": (235,
 NOMBRES = {"bruno": "BRUNO", "manuela": "MANUELA", "narradora": "NARRADORA"}
 
 LEAD, GAP, TAIL, ACT_CARD, XFADE = 0.5, 0.35, 0.7, 1.7, 0.35
+CARAS = {}  # imagen -> {personaje: [x, y]} (posición de la cara, 0-1), se lee del JSON
 
 
 # ---------------------------------------------------------------- audio utils
@@ -142,7 +143,10 @@ def construir_timeline(cfg, audio_dir):
             if cfg["voces"][quien].get("eco"):
                 a = eco(a)
             dur = len(a) / SR
-            lineas.append({"quien": quien, "texto": texto, "t0": t + cursor, "t1": t + cursor + dur, "audio": a})
+            hop = SR // FPS
+            rms = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2)) for i in range(0, max(1, len(a) - hop), hop)] or [0.0])
+            rms = rms / (rms.max() + 1e-9)
+            lineas.append({"quien": quien, "texto": texto, "t0": t + cursor, "t1": t + cursor + dur, "audio": a, "env": rms})
             cursor += dur + GAP
         if sc.get("tipo") == "titulo":
             cursor = sc["duracion"]
@@ -289,6 +293,38 @@ def texto_centrado(draw, y, lineas, font, fill, stroke=6, alpha=255, interl=1.18
                   stroke_width=stroke, stroke_fill=(0, 0, 0, alpha))
 
 
+F_KAR = fuente(FONT_BOLD, 64)
+
+
+def subtitulo_karaoke(d, ln, t):
+    """Subtítulo estilo TikTok: cada palabra se ilumina con el color del personaje al pronunciarse."""
+    col = COLORES[ln["quien"]]
+    lineas = envolver(d, ln["texto"], F_KAR, 940)
+    palabras = ln["texto"].split()
+    total = sum(len(p) + 1 for p in palabras)
+    prog = (t - ln["t0"]) / max(0.1, ln["t1"] - ln["t0"]) * total
+    y0 = 1400 - max(0, len(lineas) - 3) * 70
+    nombre = NOMBRES[ln["quien"]]
+    wn = d.textlength(nombre, font=F_NOMBRE)
+    d.rounded_rectangle([(W - wn) / 2 - 22, y0 - 66, (W + wn) / 2 + 22, y0 - 14], 24, fill=col + (235,))
+    d.text(((W - wn) / 2, y0 - 62), nombre, font=F_NOMBRE, fill=(20, 20, 20, 255))
+    acum = 0
+    esp = d.textlength(" ", font=F_KAR)
+    for i, linea in enumerate(lineas):
+        ws = linea.split()
+        ancho = d.textlength(linea, font=F_KAR)
+        x = (W - ancho) / 2
+        y = y0 + i * F_KAR.size * 1.2
+        for w_ in ws:
+            dicha = acum <= prog
+            actual = acum <= prog < acum + len(w_) + 1
+            fill = col if dicha else (255, 255, 255)
+            dy = -6 if actual else 0
+            d.text((x, y + dy), w_, font=F_KAR, fill=fill + (255,), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+            x += d.textlength(w_, font=F_KAR) + esp
+            acum += len(w_) + 1
+
+
 def capa_texto(t, sc, escena_t0):
     capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(capa)
@@ -337,14 +373,7 @@ def capa_texto(t, sc, escena_t0):
 
     for ln in sc["lineas"]:
         if ln["t0"] - 0.05 <= t <= ln["t1"] + 0.15:
-            col = COLORES[ln["quien"]]
-            font = F_SUB
-            lineas = envolver(d, ln["texto"], font, 920)
-            y0 = 1430 - max(0, len(lineas) - 3) * 60
-            nombre = NOMBRES[ln["quien"]]
-            wn = d.textlength(nombre, font=F_NOMBRE)
-            d.text(((W - wn) / 2, y0 - 56), nombre, font=F_NOMBRE, fill=col + (255,), stroke_width=4, stroke_fill=(0, 0, 0, 255))
-            texto_centrado(d, y0, lineas, font, (255, 255, 255), 6)
+            subtitulo_karaoke(d, ln, t)
     return capa
 
 
@@ -363,6 +392,34 @@ def gradar(im, sc, rel, dur):
     return im
 
 
+CLIPS = {}
+
+
+def leer_clip(path):
+    """Lee un clip animado (p. ej. de Wan 2.2) como lista de fotogramas PIL a 30 fps."""
+    info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                           "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip().split(",")
+    w, h = int(info[0]), int(info[1])
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={FPS}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True).stdout
+    n = len(raw) // (w * h * 3)
+    return [Image.frombuffer("RGB", (w, h), raw[i * w * h * 3:(i + 1) * w * h * 3]) for i in range(n)]
+
+
+def base_animada(base, sc, t, img_dir):
+    clip = sc.get("video") and os.path.join(img_dir, sc["video"])
+    if not clip or clip not in CLIPS:
+        return base
+    fr = CLIPS[clip]
+    i = int((t - sc["inicio"]) * FPS)
+    n = len(fr)
+    i = i % (2 * n - 2) if n > 1 else 0
+    i = i if i < n else 2 * n - 2 - i  # ida y vuelta para cubrir toda la escena
+    im = fr[i]
+    esc = max(W / im.width, H / im.height)
+    return im.resize((int(im.width * esc * 1.7), int(im.height * esc * 1.7)), Image.BILINEAR)
+
+
 def frame_escena(base, sc, t):
     rel = t - sc["inicio"]
     dur = sc["dur"]
@@ -371,6 +428,24 @@ def frame_escena(base, sc, t):
     z = z0 + (z1 - z0) * p
     fx, fy = sc.get("foco", [0.5, 0.5])
     dx = dy = 0
+    caras = CARAS.get(sc["imagen"], {})
+    mejor, wmax = None, 0.0
+    for ln in sc["lineas"]:
+        w = min(1.0, max(0.0, (t - ln["t0"] + 0.35) / 0.45), max(0.0, (ln["t1"] + 0.45 - t) / 0.45))
+        if w > wmax:
+            mejor, wmax = ln, w
+    if mejor is not None:
+        w = suave(wmax)
+        c = caras.get(mejor["quien"])
+        if c:
+            fx = fx + (c[0] - fx) * 0.85 * w
+            fy = fy + (c[1] + 0.06 - fy) * 0.85 * w
+            z *= 1 + 0.22 * w
+        if mejor["t0"] <= t <= mejor["t1"]:
+            k = min(len(mejor["env"]) - 1, int((t - mejor["t0"]) * FPS))
+            e = float(mejor["env"][k])
+            z *= 1 + 0.018 * e
+            dy -= 10 * e
     amp = sc.get("sacudir", 0)
     if amp:
         activo = any(ln["t0"] <= t <= ln["t1"] for ln in sc["lineas"][:1]) or sc.get("rojo")
@@ -394,6 +469,7 @@ def frame_escena(base, sc, t):
 def main():
     cfg_path, img_dir, audio_dir, out = sys.argv[1:5]
     cfg = json.load(open(cfg_path))
+    CARAS.update(cfg.get("caras", {}))
     escenas, total = construir_timeline(cfg, audio_dir)
     print(f"Duración total: {total:.1f} s, {len(escenas)} escenas")
 
@@ -409,6 +485,10 @@ def main():
     for sc in escenas:
         if sc["imagen"] not in bases:
             bases[sc["imagen"]] = cargar_base(os.path.join(img_dir, sc["imagen"]))
+        clip = sc.get("video") and os.path.join(img_dir, sc["video"])
+        if clip and os.path.exists(clip) and clip not in CLIPS:
+            CLIPS[clip] = leer_clip(clip)
+            print("  clip animado:", sc["video"], len(CLIPS[clip]), "fotogramas")
 
     ff = subprocess.Popen([
         "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
@@ -421,13 +501,13 @@ def main():
         t = f / FPS
         idx = max(i for i, sc in enumerate(escenas) if sc["inicio"] <= t)
         sc = escenas[idx]
-        im = frame_escena(bases[sc["imagen"]], sc, t)
+        im = frame_escena(base_animada(bases[sc["imagen"]], sc, t, img_dir), sc, t)
         capa = capa_texto(t, sc, sc["inicio"])
         # fundido cruzado con la escena anterior
         rel = t - sc["inicio"]
         if idx > 0 and rel < XFADE:
             prev = escenas[idx - 1]
-            im_prev = frame_escena(bases[prev["imagen"]], prev, t)
+            im_prev = frame_escena(base_animada(bases[prev["imagen"]], prev, t, img_dir), prev, t)
             im = Image.blend(im_prev, im, rel / XFADE)
         if t > total - 1.0:
             im = ImageEnhance.Brightness(im).enhance(max(0, (total - t) / 1.0))

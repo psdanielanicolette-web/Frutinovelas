@@ -38,3 +38,13 @@ python3 montar_frutinovela.py el-banano-del-espejo.json ../assets/el-banano-del-
 
 El JSON define por escena: imagen, zoom inicial/final, punto de foco, diálogos, títulos de acto y efectos
 (`sacudir`, `rojo`, `frio`, `oscuro`, `tantan`, `notificaciones`, `palabras`, `final`).
+
+## Novedades v2
+
+- La cámara sigue a quien habla: en el JSON, `caras` indica la posición (0–1) de la cara de cada
+  personaje en cada imagen.
+- El encuadre "rebota" con la energía de la voz.
+- Subtítulos tipo karaoke: cada palabra se ilumina con el color del personaje.
+- Clips animados opcionales: agrega `"video": "escena-07.mp4"` a una escena y el montador usa el clip
+  (en ida y vuelta) en lugar de la imagen fija. Los clips se generan con `herramientas/animar_wan.py`
+  (Wan 2.2 en Hugging Face, gratis con un token Read guardado como secreto de red).

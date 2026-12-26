@@ -1,280 +1,342 @@
 {
-  "titulo": "EL BANANO DEL ESPEJO",
-  "subtitulo": "Una frutinovela",
-  "voces": {
-    "bruno": {
-      "motor": "edge",
-      "voz": "es-MX-JorgeNeural",
-      "rate": "-4%",
-      "pitch": "-6Hz"
-    },
-    "manuela": {
-      "motor": "edge",
-      "voz": "es-MX-DaliaNeural",
-      "rate": "-2%",
-      "pitch": "+0Hz"
-    },
-    "narradora": {
-      "motor": "edge",
-      "voz": "es-CO-SalomeNeural",
-      "rate": "-12%",
-      "pitch": "-2Hz",
-      "eco": true
-    }
+ "titulo": "EL BANANO DEL ESPEJO",
+ "subtitulo": "Una frutinovela",
+ "voces": {
+  "bruno": {
+   "motor": "edge",
+   "voz": "es-MX-JorgeNeural",
+   "rate": "-4%",
+   "pitch": "-6Hz"
   },
-  "escenas": [
-    {
-      "id": "titulo",
-      "imagen": "escena-01-love-bombing.png",
-      "tipo": "titulo",
-      "duracion": 3.2,
-      "zoom": [
-        1.15,
-        1.05
-      ],
-      "oscuro": 0.55
-    },
-    {
-      "id": "s01",
-      "imagen": "escena-01-love-bombing.png",
-      "acto": "ACTO I · EL LOVE BOMBING",
-      "zoom": [
-        1.0,
-        1.12
-      ],
-      "foco": [
-        0.5,
-        0.5
-      ],
-      "lineas": [
-        [
-          "narradora",
-          "Manuela Manzana creyó que había encontrado al amor de su vida."
-        ],
-        [
-          "bruno",
-          "Eres la fruta más perfecta que he conocido. ¡Eres mi alma gemela!"
-        ]
-      ]
-    },
-    {
-      "id": "s02",
-      "imagen": "escena-01-love-bombing.png",
-      "zoom": [
-        1.35,
-        1.5
-      ],
-      "foco": [
-        0.72,
-        0.55
-      ],
-      "extra": "notificaciones",
-      "lineas": [
-        [
-          "bruno",
-          "Vámonos a vivir juntos. Lo nuestro es destino."
-        ],
-        [
-          "manuela",
-          "¡Bruno, nos conocemos hace tres semanas!"
-        ],
-        [
-          "bruno",
-          "Cuando es amor verdadero, se sabe."
-        ]
-      ]
-    },
-    {
-      "id": "s03",
-      "imagen": "bruno-banana.png",
-      "acto": "ACTO II · LA MÁSCARA CAE",
-      "zoom": [
-        1.2,
-        1.35
-      ],
-      "foco": [
-        0.45,
-        0.33
-      ],
-      "frio": true,
-      "lineas": [
-        [
-          "manuela",
-          "Te preparé tu desayuno favorito, amor."
-        ],
-        [
-          "bruno",
-          "Ajá. ¿Vas a ir así vestida? Arréglate un poco más... como Fernanda."
-        ]
-      ]
-    },
-    {
-      "id": "s04",
-      "imagen": "escena-04-triangulacion.png",
-      "zoom": [
-        1.05,
-        1.18
-      ],
-      "foco": [
-        0.5,
-        0.45
-      ],
-      "lineas": [
-        [
-          "bruno",
-          "Fernanda es increíble. Se viste impecable, domina tres idiomas, y en el mundo corporativo, ¡es una máquina!"
-        ],
-        [
-          "manuela",
-          "Ah... qué bien por ella."
-        ]
-      ]
-    },
-    {
-      "id": "s05",
-      "imagen": "escena-05-coqueteo.png",
-      "zoom": [
-        1.0,
-        1.1
-      ],
-      "foco": [
-        0.72,
-        0.62
-      ],
-      "tantan": true,
-      "lineas": [
-        [
-          "bruno",
-          "¿Ya te dije que ese blazer te queda espectacular?"
-        ]
-      ]
-    },
-    {
-      "id": "s06",
-      "imagen": "escena-07-gaslighting.png",
-      "zoom": [
-        1.45,
-        1.6
-      ],
-      "foco": [
-        0.75,
-        0.58
-      ],
-      "lineas": [
-        [
-          "manuela",
-          "Bruno, me siento insegura. Eres muy coqueto con Fernanda, se nota tu interés, y siempre me comparas con ella. Eso me duele."
-        ]
-      ]
-    },
-    {
-      "id": "s07",
-      "imagen": "escena-07-gaslighting.png",
-      "zoom": [
-        1.0,
-        1.15
-      ],
-      "foco": [
-        0.4,
-        0.45
-      ],
-      "sacudir": 0.3,
-      "lineas": [
-        [
-          "bruno",
-          "¿Coqueto yo? Estás loca. Eso nunca pasó. Eres demasiado sensible."
-        ],
-        [
-          "manuela",
-          "¿Será que yo estoy exagerando?"
-        ]
-      ]
-    },
-    {
-      "id": "s08",
-      "imagen": "escena-08-abuso-reactivo.png",
-      "zoom": [
-        1.05,
-        1.2
-      ],
-      "foco": [
-        0.5,
-        0.45
-      ],
-      "sacudir": 1.0,
-      "rojo": true,
-      "lineas": [
-        [
-          "manuela",
-          "¡Ya basta! ¡Deja de hacerme esto!"
-        ],
-        [
-          "bruno",
-          "¿Ves cómo te pones? La tóxica eres tú."
-        ]
-      ]
-    },
-    {
-      "id": "s09",
-      "imagen": "manuela-manzana.png",
-      "acto": "ACTO III · MANUELA SE ELIGE",
-      "zoom": [
-        1.25,
-        1.45
-      ],
-      "foco": [
-        0.5,
-        0.35
-      ],
-      "oscuro": 0.45,
-      "extra": "palabras",
-      "lineas": [
-        [
-          "manuela",
-          "No estaba loca. No era demasiado sensible. Todo tenía nombre."
-        ]
-      ]
-    },
-    {
-      "id": "s10",
-      "imagen": "escena-10-limite.png",
-      "zoom": [
-        1.0,
-        1.12
-      ],
-      "foco": [
-        0.5,
-        0.5
-      ],
-      "lineas": [
-        [
-          "bruno",
-          "Mi amor, perdóname. Nadie te va a amar como yo."
-        ],
-        [
-          "manuela",
-          "Precisamente por eso me voy, Bruno. Yo sí me voy a amar como merezco."
-        ]
-      ]
-    },
-    {
-      "id": "s11",
-      "imagen": "escena-11-final.png",
-      "zoom": [
-        1.0,
-        1.15
-      ],
-      "foco": [
-        0.5,
-        0.5
-      ],
-      "final": "Si te hacen dudar de tu realidad,\nno es amor.\n#Frutinovela",
-      "lineas": [
-        [
-          "narradora",
-          "Y así, Manuela Manzana aprendió que el amor no duele, no confunde y no compite."
-        ]
-      ]
-    }
-  ]
+  "manuela": {
+   "motor": "edge",
+   "voz": "es-MX-DaliaNeural",
+   "rate": "-2%",
+   "pitch": "+0Hz"
+  },
+  "narradora": {
+   "motor": "edge",
+   "voz": "es-CO-SalomeNeural",
+   "rate": "-12%",
+   "pitch": "-2Hz",
+   "eco": true
+  }
+ },
+ "escenas": [
+  {
+   "id": "titulo",
+   "imagen": "escena-01-love-bombing.png",
+   "tipo": "titulo",
+   "duracion": 3.2,
+   "zoom": [
+    1.15,
+    1.05
+   ],
+   "oscuro": 0.55
+  },
+  {
+   "id": "s01",
+   "imagen": "escena-01-love-bombing.png",
+   "acto": "ACTO I · EL LOVE BOMBING",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "lineas": [
+    [
+     "narradora",
+     "Manuela Manzana creyó que había encontrado al amor de su vida."
+    ],
+    [
+     "bruno",
+     "Eres la fruta más perfecta que he conocido. ¡Eres mi alma gemela!"
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "imagen": "escena-01-love-bombing.png",
+   "zoom": [
+    1.35,
+    1.5
+   ],
+   "foco": [
+    0.72,
+    0.55
+   ],
+   "extra": "notificaciones",
+   "lineas": [
+    [
+     "bruno",
+     "Vámonos a vivir juntos. Lo nuestro es destino."
+    ],
+    [
+     "manuela",
+     "¡Bruno, nos conocemos hace tres semanas!"
+    ],
+    [
+     "bruno",
+     "Cuando es amor verdadero, se sabe."
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "imagen": "bruno-banana.png",
+   "acto": "ACTO II · LA MÁSCARA CAE",
+   "zoom": [
+    1.2,
+    1.35
+   ],
+   "foco": [
+    0.45,
+    0.33
+   ],
+   "frio": true,
+   "lineas": [
+    [
+     "manuela",
+     "Te preparé tu desayuno favorito, amor."
+    ],
+    [
+     "bruno",
+     "Ajá. ¿Vas a ir así vestida? Arréglate un poco más... como Fernanda."
+    ]
+   ]
+  },
+  {
+   "id": "s04",
+   "imagen": "escena-04-triangulacion.png",
+   "zoom": [
+    1.05,
+    1.18
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "lineas": [
+    [
+     "bruno",
+     "Fernanda es increíble. Se viste impecable, domina tres idiomas, y en el mundo corporativo, ¡es una máquina!"
+    ],
+    [
+     "manuela",
+     "Ah... qué bien por ella."
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "imagen": "escena-05-coqueteo.png",
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "foco": [
+    0.72,
+    0.62
+   ],
+   "tantan": true,
+   "lineas": [
+    [
+     "bruno",
+     "¿Ya te dije que ese blazer te queda espectacular?"
+    ]
+   ]
+  },
+  {
+   "id": "s06",
+   "imagen": "escena-07-gaslighting.png",
+   "zoom": [
+    1.45,
+    1.6
+   ],
+   "foco": [
+    0.75,
+    0.58
+   ],
+   "lineas": [
+    [
+     "manuela",
+     "Bruno, me siento insegura. Eres muy coqueto con Fernanda, se nota tu interés, y siempre me comparas con ella. Eso me duele."
+    ]
+   ]
+  },
+  {
+   "id": "s07",
+   "imagen": "escena-07-gaslighting.png",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "foco": [
+    0.4,
+    0.45
+   ],
+   "sacudir": 0.3,
+   "lineas": [
+    [
+     "bruno",
+     "¿Coqueto yo? Estás loca. Eso nunca pasó. Eres demasiado sensible."
+    ],
+    [
+     "manuela",
+     "¿Será que yo estoy exagerando?"
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "imagen": "escena-08-abuso-reactivo.png",
+   "zoom": [
+    1.05,
+    1.2
+   ],
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "sacudir": 1.0,
+   "rojo": true,
+   "lineas": [
+    [
+     "manuela",
+     "¡Ya basta! ¡Deja de hacerme esto!"
+    ],
+    [
+     "bruno",
+     "¿Ves cómo te pones? La tóxica eres tú."
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "imagen": "manuela-manzana.png",
+   "acto": "ACTO III · MANUELA SE ELIGE",
+   "zoom": [
+    1.25,
+    1.45
+   ],
+   "foco": [
+    0.5,
+    0.35
+   ],
+   "oscuro": 0.45,
+   "extra": "palabras",
+   "lineas": [
+    [
+     "manuela",
+     "No estaba loca. No era demasiado sensible. Todo tenía nombre."
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "imagen": "escena-10-limite.png",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "lineas": [
+    [
+     "bruno",
+     "Mi amor, perdóname. Nadie te va a amar como yo."
+    ],
+    [
+     "manuela",
+     "Precisamente por eso me voy, Bruno. Yo sí me voy a amar como merezco."
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "imagen": "escena-11-final.png",
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "final": "Si te hacen dudar de tu realidad,\nno es amor.\n#Frutinovela",
+   "lineas": [
+    [
+     "narradora",
+     "Y así, Manuela Manzana aprendió que el amor no duele, no confunde y no compite."
+    ]
+   ]
+  }
+ ],
+ "caras": {
+  "escena-01-love-bombing.png": {
+   "bruno": [
+    0.2,
+    0.38
+   ],
+   "manuela": [
+    0.78,
+    0.5
+   ]
+  },
+  "escena-04-triangulacion.png": {
+   "bruno": [
+    0.68,
+    0.27
+   ],
+   "manuela": [
+    0.22,
+    0.6
+   ]
+  },
+  "escena-05-coqueteo.png": {
+   "bruno": [
+    0.28,
+    0.3
+   ],
+   "manuela": [
+    0.72,
+    0.58
+   ]
+  },
+  "escena-07-gaslighting.png": {
+   "bruno": [
+    0.38,
+    0.27
+   ],
+   "manuela": [
+    0.73,
+    0.48
+   ]
+  },
+  "escena-08-abuso-reactivo.png": {
+   "bruno": [
+    0.76,
+    0.35
+   ],
+   "manuela": [
+    0.33,
+    0.47
+   ]
+  },
+  "escena-10-limite.png": {
+   "bruno": [
+    0.8,
+    0.33
+   ],
+   "manuela": [
+    0.4,
+    0.32
+   ]
+  }
+ }
 }
